@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presente Especial Para Você ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f0ff, #fff0f5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: linear-gradient(145deg, #ffffff, #faf0ff);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.15);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #e6d4ff;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8a2be2, #da70d6, #8a2be2);
+        }
+
+        h1 {
+            color: #8a2be2;
+            margin-bottom: 20px;
+            font-size: 2.3rem;
+            text-shadow: 2px 2px 4px rgba(138, 43, 226, 0.2);
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .heart {
+            color: #da70d6;
+            animation: pulse 2s infinite;
+            display: inline-block;
+            text-shadow: 0 0 10px rgba(218, 112, 214, 0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .message {
+            background: linear-gradient(135deg, #faf0ff, #fff8ff);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 2px solid #e6d4ff;
+            text-align: left;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #5a4a6a;
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.1);
+            position: relative;
+        }
+
+        .message::before {
+            content: '🎻';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            font-size: 2rem;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.2);
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .photo-frame {
+            width: 130px;
+            height: 130px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.15);
+            transition: all 0.4s ease;
+            background: linear-gradient(135deg, #f0e6ff, #ffe6f2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.8rem;
+            border: 2px solid #e6d4ff;
+            position: relative;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.6));
+            border-radius: 15px;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-8px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.25);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #8a2be2, #da70d6);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin: 15px;
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .surprise {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f0ff, #fff0f8);
+            border-radius: 20px;
+            animation: fadeIn 1s ease;
+            border: 2px solid #e6d4ff;
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.15);
+            position: relative;
+        }
+
+        .surprise::after {
+            content: '🎵';
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: 2rem;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .violin-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .music-note {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            animation: floatNote 8s infinite ease-in-out;
+        }
+
+        @keyframes floatNote {
+            0% { 
+                transform: translateY(0) rotate(0deg) scale(0.8); 
+                opacity: 0; 
+            }
+            10% { 
+                opacity: 0.7; 
+            }
+            50% { 
+                transform: translateY(-50px) rotate(180deg) scale(1.1);
+                opacity: 0.8;
+            }
+            90% { 
+                opacity: 0.6; 
+            }
+            100% { 
+                transform: translateY(-100px) rotate(360deg) scale(1.2); 
+                opacity: 0; 
+            }
+        }
+
+        .violin-ornament {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        /* Notas especiais da surpresa - mais lentas */
+        .surprise-note {
+            position: fixed;
+            font-size: 2.5rem;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 8px rgba(138, 43, 226, 0.4));
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #8a7a9a;
+            font-size: 0.9rem;
+            padding: 0 15px;
+            font-style: italic;
+        }
+
+        .elegant-border {
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #da70d6, #8a2be2, #da70d6, transparent);
+            margin: 25px auto;
+            border-radius: 2px;
+        }
+
+        /* Melhorias para mobile */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.9rem;
+            }
+            
+            .message {
+                font-size: 1.05rem;
+                padding: 20px;
+            }
+            
+            .photo-frame {
+                width: 110px;
+                height: 110px;
+                font-size: 2.3rem;
+            }
+            
+            .btn {
+                padding: 14px 25px;
+                font-size: 1.1rem;
+                max-width: 280px;
+            }
+
+            .music-note {
+                font-size: 1.5rem;
+            }
+
+            .surprise-note {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .photo-frame {
+                width: 95px;
+                height: 95px;
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Para Você, <span class="heart">❤️</span></h1>
+        
+        <div class="elegant-border"></div>
+        
+        <div class="message">
+            <p style="text-align: center; font-style: italic; margin-bottom: 15px;">"A música do violino é como o suspiro da alma..."</p>
+            <p>Querida Ágatha,</p>
+            <p>Assim como as notas suaves de um violino que tocam o coração, espero que este presente traça melodia de felicidade para os seus dias.</p>
+            <p>Você é a música mais bela que já ouvi, uma sinfonia de gentileza, força e graça que encanta todos ao seu redor.</p>
+            <p style="text-align: right; margin-top: 20px; font-style: italic;">Com todo carinho,<br><strong>Juliano</strong></p>
+        </div>
+        
+        <div class="gallery">
+            <div class="photo-frame">🎻</div>
+            <div class="photo-frame">✨</div>
+            <div class="photo-frame">💫</div>
+            <div class="photo-frame">🌹</div>
+        </div>
+        
+        <button class="btn" id="surpriseBtn">
+            <span style="margin-right: 10px;">🎁</span>
+            Descobrir Surpresa Musical
+        </button>
+        
+        <div class="surprise" id="surprise">
+            <h2 style="color: #8a2be2; margin-bottom: 15px;">🎶 Surpresa Melódica! 🎶</h2>
+            <p>Em cada nota desta mensagem, há um pedaço da admiração que sinto por você.</p>
+            <p style="margin: 15px 0; padding: 15px; background: rgba(138, 43, 226, 0.1); border-radius: 10px; font-style: italic;">
+                "Que sua vida seja como uma bela sinfonia - cheia de harmonias perfeitas, momentos doces e crescendos emocionantes."
+            </p>
+            <p>Você merece todas as melodias felizes do universo! 💜</p>
+        </div>
+        
+        <div class="elegant-border"></div>
+        
+        <footer>
+            Como as cordas do violino que criam beleza ao serem tocadas, você transforma momentos simples em memórias especiais.
+        </footer>
+    </div>
+    
+    <div class="violin-elements" id="violinElements"></div>
+    
+    <script>
+        // Adicionar elementos de violino flutuantes
+        const violinElements = document.getElementById('violinElements');
+        const musicNotes = ['🎵', '🎶', '🎻', '✨', '💫'];
+        const ornaments = ['🎻', '🎵', '🎶'];
+        
+        // Adicionar notas musicais animadas (mais lentas)
+        for (let i = 0; i < 10; i++) {
+            const note = document.createElement('div');
+            note.className = 'music-note';
+            note.innerHTML = musicNotes[Math.floor(Math.random() * musicNotes.length)];
+            note.style.left = Math.random() * 100 + '%';
+            note.style.top = Math.random() * 100 + '%';
+            note.style.animationDelay = (Math.random() * 8) + 's';
+            note.style.animationDuration = (Math.random() * 4 + 8) + 's'; // Mais lento: 8-12 segundos
+            violinElements.appendChild(note);
+        }
+        
+        // Adicionar ornamentos estáticos
+        for (let i = 0; i < 6; i++) {
+            const ornament = document.createElement('div');
+            ornament.className = 'violin-ornament';
+            ornament.innerHTML = ornaments[Math.floor(Math.random() * ornaments.length)];
+            ornament.style.left = Math.random() * 100 + '%';
+            ornament.style.top = Math.random() * 100 + '%';
+            ornament.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            ornament.style.transform = `rotate(${Math.random() * 360}deg)`;
+            violinElements.appendChild(ornament);
+        }
+        
+        // Botão de surpresa
+        document.getElementById('surpriseBtn').addEventListener('click', function() {
+            const surprise = document.getElementById('surprise');
+            const btn = document.getElementById('surpriseBtn');
+            
+            if (surprise.style.display === 'block') {
+                surprise.style.display = 'none';
+                btn.innerHTML = '<span style="margin-right: 10px;">🎁</span>Descobrir Surpresa Musical';
+            } else {
+                surprise.style.display = 'block';
+                btn.innerHTML = '<span style="margin-right: 10px;">🎶</span>Ocultar Surpresa';
+                
+                // Efeito especial de notas musicais MAIS LENTAS
+                createSlowMusicEffect();
+            }
+        });
+        
+        // Criar efeito especial de notas musicais MAIS LENTAS
+        function createSlowMusicEffect() {
+            const notes = ['🎵', '🎶', '🎻', '✨'];
+            
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    createSlowNote(notes[Math.floor(Math.random() * notes.length)]);
+                }, i * 400); // Espaçamento entre as notas
+            }
+        }
+        
+        // Criar uma nota individual com movimento lento
+        function createSlowNote(noteSymbol) {
+            const note = document.createElement('div');
+            note.className = 'surprise-note';
+            note.innerHTML = noteSymbol;
+            note.style.left = Math.random() * 100 + 'vw';
+            note.style.top = '100vh';
+            note.style.opacity = '0.9';
+            
+            document.body.appendChild(note);
+            
+            // Configurações para animação mais lenta e suave
+            const startX = parseFloat(note.style.left);
+            const endX = startX + (Math.random() * 100 - 50); // Movimento horizontal suave
+            const duration = 6000 + Math.random() * 4000; // 6-10 segundos - MUITO MAIS LENTO
+            
+            // Animação da nota - mais lenta e suave
+            const animation = note.animate([
+                { 
+                    transform: 'translateY(0) rotate(0deg) scale(0.8)', 
+                    opacity: 0.9,
+                    left: startX + 'vw'
+                },
+                { 
+                    transform: 'translateY(-300px) rotate(180deg) scale(1.1)',
+                    opacity: 0.8,
+                    left: endX + 'vw'
+                },
+                { 
+                    transform: `translateY(-${window.innerHeight + 200}px) rotate(360deg) scale(1.3)`, 
+                    opacity: 0,
+                    left: (endX + (Math.random() * 40 - 20)) + 'vw'
+                }
+            ], {
+                duration: duration,
+                easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)', // Curva mais suave
+                fill: 'forwards'
+            });
+            
+            animation.onfinish = () => {
+                note.remove();
+            };
+        }
+        
+        // Efeito de digitação na mensagem (opcional)
+        document.addEventListener('DOMContentLoaded', function() {
+            const message = document.querySelector('.message');
+            message.style.opacity = '0';
+            message.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                message.style.transition = 'opacity 1.5s ease, transform 1.5s ease';
+                message.style.opacity = '1';
+                message.style.transform = 'translateY(0)';
+            }, 500);
+        });
+
+        // Adicionar algumas notas extras flutuantes lentas
+        setTimeout(() => {
+            for (let i = 0; i < 5; i++) {
+                const extraNote = document.createElement('div');
+                extraNote.className = 'music-note';
+                extraNote.innerHTML = musicNotes[Math.floor(Math.random() * 3)]; // Apenas notas musicais
+                extraNote.style.left = Math.random() * 100 + '%';
+                extraNote.style.top = Math.random() * 100 + '%';
+                extraNote.style.animationDelay = (Math.random() * 5) + 's';
+                extraNote.style.animationDuration = '12s'; // Muito lento
+                extraNote.style.fontSize = '2.2rem';
+                extraNote.style.opacity = '0.5';
+                violinElements.appendChild(extraNote);
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
